@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Blood Bank AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f5;
+            color: #333;
+        }
+
+        header {
+            background: #c90024;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        .welcome {
+            padding: 35px 6%;
+        }
+
+        .welcome h1 {
+            color: #c90024;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 25px;
+            padding: 10px 6% 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+            border-left: 5px solid #c90024;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            color: #c90024;
+            font-size: 32px;
+        }
+
+        .stat-card p {
+            margin-top: 8px;
+            color: #777;
+        }
+
+        .section {
+            background: white;
+            margin: 20px 6%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        .section h2 {
+            color: #c90024;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: block;
+            text-align: center;
+            background: #c90024;
+            color: white;
+            padding: 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            background: #900019;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #ffe5e5;
+            color: #c90024;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .emergency {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn-small {
+            border: none;
+            background: #c90024;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-small:hover {
+            background: #900019;
+        }
+
+        footer {
+            background: #c90024;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .section {
+                margin: 15px;
+            }
+
+            .dashboard {
+                padding: 10px 15px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>🩸 Blood Bank AI - Admin</h2>
+
+        <div>
+            <a href="home.html">Home</a>
+            <a href="prediction.html">AI Prediction</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </header>
+
+    <!-- Welcome -->
+    <section class="welcome">
+        <h1>Welcome, Administrator!</h1>
+        <p>Manage donors, blood stock and patient requests from one place.</p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <h3>👥 Total Donors</h3>
+            <h2 id="donorCount">250</h2>
+            <p>Registered donors</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🩸 Blood Units</h3>
+            <h2 id="unitCount">126</h2>
+            <p>Available units</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>📋 Blood Requests</h3>
+            <h2 id="requestCount">85</h2>
+            <p>Total requests</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🚨 Emergency Requests</h3>
+            <h2 id="emergencyCount">12</h2>
+            <p>Emergency requests</p>
+        </div>
+
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="section">
+
+        <h2>Quick Management</h2>
+
+        <div class="actions">
+            <a href="donor.html" class="action-btn">
+                ➕ Register Donor
+            </a>
+
+            <a href="availability.html" class="action-btn">
+                🩸 View Blood Stock
+            </a>
+
+            <a href="request.html" class="action-btn">
+                📋 Blood Requests
+            </a>
+
+            <a href="prediction.html" class="action-btn">
+                🤖 AI Prediction
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Blood Requests -->
+    <section class="section">
+
+        <h2>Recent Blood Requests</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestTable">
+
+                    <tr>
+                        <td>Rahul</td>
+                        <td>O+</td>
+                        <td>2</td>
+                        <td><span class="status emergency">Emergency</span></td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="btn-small"
+                                onclick="approveRequest(this)">
+                                Approve
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Anjali</td>
+                        <td>A+</td>
+                        <td>1</td>
+                        <td>Normal</td>
+                        <td><span class="status approved">Approved</span></td>
+                        <td>Completed</td>
+                    </tr>
+
+                    <tr>
+                        <td>Arun</td>
+                        <td>B+</td>
+                        <td>3</td>
+                        <td>Normal</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="btn-small"
+                                onclick="approveRequest(this)">
+                                Approve
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Blood Stock -->
+    <section class="section">
+
+        <h2>Blood Stock Overview</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Blood Group</th>
+                        <th>Available Units</th>
+                        <th>Stock Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>A+</td>
+                        <td>25</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>A-</td>
+                        <td>8</td>
+                        <td>Low Stock</td>
+                    </tr>
+
+                    <tr>
+                        <td>B+</td>
+                        <td>30</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>B-</td>
+                        <td>5</td>
+                        <td>Low Stock</td>
+                    </tr>
+
+                    <tr>
+                        <td>AB+</td>
+                        <td>15</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>AB-</td>
+                        <td>3</td>
+                        <td>Low Stock</td>
+                    </tr>
+
+                    <tr>
+                        <td>O+</td>
+                        <td>40</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>O-</td>
+                        <td>0</td>
+                        <td>Out of Stock</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Blood Bank AI | Admin Dashboard</p>
+        <p>Save Life, Donate Blood ❤️</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function approveRequest(button) {
+
+            const row = button.closest("tr");
+
+            const statusCell = row.cells[4];
+
+            statusCell.innerHTML =
+                '<span class="status approved">Approved</span>';
+
+            button.parentElement.innerText = "Completed";
+
+            alert("Request marked as approved!");
+        }
+    </script>
+
+</body>
+</html>

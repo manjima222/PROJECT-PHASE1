@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank AI - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #333;
+        }
+
+        header {
+            background: #c90024;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffdada;
+        }
+
+        .hero {
+            min-height: 480px;
+            background: linear-gradient(120deg, #fff0f0, #ffe0e0);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            color: #c90024;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c90024;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #900019;
+        }
+
+        .hero img {
+            width: 350px;
+            max-width: 100%;
+            border-radius: 15px;
+        }
+
+        .features {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #c90024;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        .card h3 {
+            color: #c90024;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #c90024;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>🩸 Blood Bank AI</h2>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="donor.html">Donor</a>
+            <a href="availability.html">Blood Availability</a>
+            <a href="request.html">Request Blood</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Donate Blood, Save Lives</h1>
+
+            <p>
+                Welcome to Blood Bank AI.
+                Our intelligent blood bank management system
+                connects blood donors with patients in need.
+                Every drop of blood can save a life.
+            </p>
+
+            <a href="donor.html" class="btn">Become a Donor</a>
+
+            <a href="request.html" class="btn">Request Blood</a>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600"
+             alt="Blood donation">
+    </section>
+
+    <section class="features">
+        <h2>Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🩸 Blood Donation</h3>
+                <p>Register as a donor and help people who need blood.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Find Blood</h3>
+                <p>Search for available blood groups easily.</p>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Prediction</h3>
+                <p>AI helps predict blood demand and identify shortages.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Blood Bank AI | Save Life, Donate Blood</p>
+    </footer>
+
+</body>
+</html>
+
+
